@@ -1,0 +1,17 @@
+name: denied-push
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: push with a read-only token
+        run: |
+          git config user.name "Git Navi"
+          git config user.email "git-navi@example.com"
+          git switch -c feature/login
+          echo "login" >> README.md
+          git commit -qam "Add login"
+          git push -u origin feature/login 2>&1 | sed 's/^/GITNAVI| /' || true
