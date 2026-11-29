@@ -14,4 +14,5 @@ jobs:
           git switch -c feature/login
           echo "login" >> README.md
           git commit -qam "Add login"
+          git remote set-url origin "https://github.com/${{ github.repository }}.git"
           git push -u origin feature/login 2>&1 | sed 's/^/GITNAVI| /' || true
